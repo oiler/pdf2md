@@ -21,3 +21,9 @@ packages = ["src/pdf2md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-mock",
+]
