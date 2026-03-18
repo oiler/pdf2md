@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+input/*.pdf
+output/*.md
+.python-version
