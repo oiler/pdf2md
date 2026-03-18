@@ -1,6 +1,5 @@
 import pytest
 from pathlib import Path
-from unittest.mock import patch, MagicMock
 from pdf2md.cli import scan_input, build_report
 
 
@@ -42,3 +41,20 @@ def test_build_report_includes_date():
     report = build_report(results, file_count=1)
     import re
     assert re.search(r"\d{4}-\d{2}-\d{2}", report)
+
+
+def test_check_api_key_exits_when_key_missing_and_user_declines(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr("builtins.input", lambda _: "n")
+    from pdf2md.cli import _check_api_key
+    with pytest.raises(SystemExit) as exc_info:
+        _check_api_key()
+    assert exc_info.value.code == 2
+
+
+def test_check_api_key_returns_false_when_user_skips(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr("builtins.input", lambda _: "y")
+    from pdf2md.cli import _check_api_key
+    result = _check_api_key()
+    assert result is False

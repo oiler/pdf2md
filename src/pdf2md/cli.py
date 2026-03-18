@@ -63,6 +63,7 @@ def _check_api_key() -> bool:
         console.print("[yellow]Proceeding without verification.[/yellow]\n")
         return False
     sys.exit(2)
+    return False  # unreachable; satisfies type checkers
 
 
 def main() -> None:
@@ -115,7 +116,7 @@ def main() -> None:
     # Stage 2: Verify
     if run_verification:
         results = []
-        for original_name, md_path in track(converted, description="Verifying..."):
+        for _, md_path in track(converted, description="Verifying..."):
             md_filename = md_path.name
             markdown = md_path.read_text(encoding="utf-8")
             try:
