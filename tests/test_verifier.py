@@ -1,5 +1,5 @@
 import pytest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 from pdf2md.verifier import verify_file, SYSTEM_PROMPT
 
 
