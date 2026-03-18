@@ -5,3 +5,4 @@ __pycache__/
 input/*.pdf
 output/*.md
 .python-version
+**/.DS_Store
