@@ -6,3 +6,4 @@ input/*.pdf
 output/*.md
 .python-version
 **/.DS_Store
+.pytest_cache/
